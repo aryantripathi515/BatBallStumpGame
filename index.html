@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bat-Ball-Stump-Game</title>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 50px;
+        }
+
+        .choice-button{
+            margin: 10px;
+            height: 100px;
+            width: 100px;
+            border: none;
+            background-color: rgb(48, 155, 48);
+            border-radius: 50px;
+            cursor: pointer;
+
+        }
+
+        .choice-image{
+            height: 75px;
+        }
+        .choice-image:hover{
+            transform: scale(1.5);
+        }
+        .choice-button:hover{
+            transition: 0.5s es;
+            background-color: rgb(157, 205, 157);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Bat Ball Stump Game</h1>
+    <button class="choice-button" onclick="
+    let computerChoise = CreatingComputerChoise();
+    let result = getresult('bat',computerChoise);
+    showResult('bat',computerChoise,result);
+    ">
+    <img src="bat.webp" alt="Bat-image" class="choice-image"></button>
+
+
+    <button class="choice-button" onclick=" 
+    computerChoise = CreatingComputerChoise();
+    result = getresult('ball',computerChoise);
+    showResult('ball',computerChoise,result);
+   "><img src="ball.png" alt="Ball-image" class="choice-image"></button>
+    
+    <button class="choice-button" onclick="
+    computerChoise = CreatingComputerChoise();
+    result = getresult('stump',computerChoise);
+    showResult('stump',computerChoise,result);
+    "><img src="stump.png" alt="Stump-image" class="choice-image"></button>
+
+    <h3 id="user-move"></h3>
+    <h3 id="computer-move"></h3>
+    <h3 id="result"></h3>
+    <h3 id="score"></h3>
+
+    <button onclick="localStorage.clear() 
+        resetScore();
+    ">Reset</button>
+
+    <script>
+        let scoreStr = localStorage.getItem('score');
+        let score;
+        resetScore(scoreStr); 
+
+        function resetScore(scoreStr){
+            score =scoreStr ? JSON.parse(scoreStr) : {
+                win: 0,
+                loss: 0,
+                tie:0,
+            };
+
+
+
+        score.displayScore = function(){
+                return `Score: Won:${score.win} , Lost:${score.loss} , Tie:${score.tie}`;
+            };
+            showResult();
+        }
+
+
+        function CreatingComputerChoise() {
+            let randomNumber = Math.random() * 3;
+            if (randomNumber > 0 && randomNumber <= 1) {
+                return 'bat';
+            } else if (randomNumber > 1 && randomNumber <= 2) {
+                return 'ball';
+            } else {
+                return 'stump';
+            }
+        }
+
+
+        function getresult(UserMove, ComputerMove) {
+            if (UserMove === 'bat') {
+                if (ComputerMove === 'ball'){
+                    score.win++;
+                    return 'you won!';
+                } else if (ComputerMove === 'bat') {
+                    score.tie++;
+                    return 'tia';
+                } else if(ComputerMove === 'stump'){
+                    score.loss++;
+                    return 'you lose';
+                }
+            } else if (UserMove === 'ball') {
+                if (ComputerMove === 'ball') {
+                    score.tie++;
+                     return 'tia';
+                } else if (ComputerMove === 'bat') {
+                    score.loss++;
+                    return 'you lose';
+                } else if(ComputerMove === 'stump') {
+                    score.win++;
+                    return 'you win!';
+                }
+
+            } else {
+                if (ComputerMove === 'ball') {
+                    score.loss++;
+                    return 'you loss';
+                } else if (ComputerMove === 'bat') {
+                    score.win++;
+                    return 'you win';
+                } else if(ComputerMove === 'stump') {
+                    score.tie++;
+                    return ('tia');
+                }
+            }
+        }
+
+        function showResult(UserMove,ComputerMove,result){
+            localStorage.setItem('score',JSON.stringify(score)); 
+
+            document.querySelector('#user-move').innerText = UserMove ? `You have chosen ${UserMove}` : ''; 
+
+            document.querySelector('#computer-move').innerText = ComputerMove ? `computer's choice is ${ComputerMove}` : '';
+            
+            document.querySelector('#result').innerText = result || '';
+            document.querySelector('#score').innerText = score.displayScore();
+
+        }
+
+    </script>
+</body>
+
+</html>
